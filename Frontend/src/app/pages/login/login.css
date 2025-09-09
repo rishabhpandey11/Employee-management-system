@@ -1,0 +1,13 @@
+ .mat-form-field {
+        width: 100%;
+        min-width: 300px;
+      }
+
+
+      mat-card{
+      background-color: white;
+    max-width: 500px;
+    margin: 200px auto;
+    padding: 20px;
+    height: 500px;
+      }

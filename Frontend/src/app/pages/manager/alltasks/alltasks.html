@@ -1,0 +1,24 @@
+<div class="container p-4">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <mat-card *ngFor="let task of tasks" class="p-4 space-y-4">
+      <mat-card-header>
+        <mat-card-title>{{ task.title }}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="space-y-4">
+        <p>Description: {{ task.description }}</p>
+        <p>Department: {{ task.department }}</p>
+        <p>Status: {{ task.status }}</p>
+        <p>Due Date: {{ task.dueDate | date:'mediumDate' }}</p>
+<p>
+  Assigned To: 
+  {{ 
+    task.assignedTo && typeof task.assignedTo === 'object' 
+      ? task.assignedTo.fullName 
+      : task.assignedTo 
+  }}
+</p>
+      </mat-card-content>
+
+    </mat-card>
+  </div>
+</div>

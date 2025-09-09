@@ -1,0 +1,88 @@
+<div
+  class="h-screen flex flex-row md:flex-row justify-center items-center object-cover bg-[url(assets/images/registerpage.png)] bg-neutral-400 bg-blend-multiply">
+  <mat-card class="w-80 h-160 overflow-auto md:h-180 md:w-120 md:p-5 md:m-5 md:space-y-6 md:overflow-hidden">
+    <mat-card-header class="flex justify-center">
+      <h1 class="text-4xl md:text-5xl text-gray-900 font-bold font-serif text-indigo-800">
+        <mat-icon>app_registration</mat-icon>
+        Sign up
+      </h1>
+    </mat-card-header>
+
+    <div class="h-10"></div>
+
+    <mat-card-content class="items-center">
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <p>
+          <mat-form-field class="w-full">
+            <input matInput placeholder="Full Name" type="text" formControlName="fullName" required
+              (input)="clearErrorMessage()" />
+          </mat-form-field>
+        </p>
+        <div *ngIf="f['fullName'].invalid && f['fullName'].touched">
+          <span *ngIf="f['fullName'].errors?.['required']" class="text-red-500">Full Name is required</span>
+        </div>
+
+        <div class="h-5"></div>
+        <p>
+          <mat-form-field class="w-full">
+            <input matInput placeholder="Email" type="email" formControlName="email" required
+              (input)="clearErrorMessage()" />
+          </mat-form-field>
+        </p>
+        <div *ngIf="f['email'].invalid && f['email'].touched">
+          <span *ngIf="f['email'].errors?.['required']" class="text-red-500">Email is required</span>
+        </div>
+
+        <div class="h-5"></div>
+        <p>
+          <mat-form-field class="w-full">
+            <input matInput placeholder="Password" type="password" formControlName="password" required
+              (input)="clearErrorMessage()" />
+          </mat-form-field>
+        </p>
+        <div *ngIf="f['password'].invalid && f['password'].touched">
+          <span *ngIf="f['password'].errors?.['required']" class="text-red-500">Password is required</span>
+        </div>
+
+        <div class="h-5"></div>
+        <!-- Avatar Upload (Required) -->
+        <div class="w-full">
+          <label class="block text-sm font-medium text-gray-700">Upload Avatar</label>
+          <input type="file" required (change)="onFileChange($event)" accept="image/*" class="mt-1 block w-full text-sm text-gray-900 
+                   file:mr-4 file:py-2 file:px-4
+                   file:rounded-full file:border-0
+                   file:text-md 
+                   file:bg-indigo-900 file:text-gray-100
+                   hover:file:bg-indigo-600" />
+        </div>
+        <div *ngIf="f['avatar'].invalid && f['avatar'].touched">
+          <span *ngIf="f['avatar'].errors?.['required']" class="text-red-500">Avatar is required</span>
+        </div>
+
+        <div class="h-5"></div>
+        <!-- Cover Image Upload (Optional) -->
+        <div class="w-full">
+          <label class="block text-sm font-medium text-gray-700">Upload Cover Image (optional)</label>
+          <input type="file" (change)="onCoverImageChange($event)" accept="image/*" class="mt-1 block w-full text-sm text-gray-900 
+                   file:mr-4 file:py-2 file:px-4
+                   file:rounded-full file:border-0
+                   file:text-sm 
+                   file:bg-gray-900 file:text-gray-100 hover:file:bg-gray-600
+                  " />
+        </div>
+
+        <div class="h-10"></div>
+        <div class="flex flex-row justify-between">
+          <button mat-fab extended type="submit">Submit</button>
+
+          <button mat-fab extended [routerLink]="'/login'" >To Login</button>
+        </div>
+
+
+        <div *ngIf="errorMessage" class="text-red-500 mt-2 text-center">
+          {{ errorMessage }}
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

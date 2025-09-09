@@ -1,0 +1,56 @@
+<form [formGroup]="taskForm" (ngSubmit)="submit()">
+    <mat-card class="space-y-6 m-4 p-4">
+        <div class=" flex items-center justify-center">
+
+            <h2 class="text-3xl font-serif">Assign Task</h2>
+        </div>
+
+
+        <mat-form-field appearance="fill">
+            <mat-label>Title</mat-label>
+            <input matInput formControlName="title" />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="description"></textarea>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+            <mat-label>Assign To</mat-label>
+            <mat-select formControlName="assignedTo">
+                <mat-option *ngFor="let emp of employees" [value]="emp._id" class="uppercase">
+                    {{ emp.fullName }} ({{ emp.email }})
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+            <mat-label>Department</mat-label>
+            <mat-select formControlName="department">
+                <mat-option value="IT">IT</mat-option>
+                <mat-option value="Management">Management</mat-option>
+                <mat-option value="HR">HR</mat-option>
+                <mat-option value="Marketing">Marketing</mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+            <mat-label>Due Date</mat-label>
+
+            <input matInput [matDatepicker]="picker" formControlName="dueDate" />
+            <mat-hint>MM/DD/YYYY</mat-hint>
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+
+
+        <div class=" flex items-center justify-center">
+            <button mat-raised-button type="submit" [disabled]="taskForm.invalid">
+                Submit Task
+            </button>
+
+        </div>
+
+    </mat-card>
+</form>

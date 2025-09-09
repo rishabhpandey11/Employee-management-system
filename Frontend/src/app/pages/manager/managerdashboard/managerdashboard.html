@@ -1,0 +1,69 @@
+
+<!-- NOTE: used Angular MUI dashboard layout, because its leightweight, responsive across screens, maintainable and many components are provided by angular mui library, please import mui components and declare it in ts file -->
+
+<mat-drawer-container autosize > <!-- Container for the drawer and main content, 'autosize' adjusts size dynamically -->
+
+  <mat-drawer #drawer mode="side" opened [style.width.px]="180" style="background-color: #E6E6E6">
+    <!--  used toggle as feature but can also be disabled if unwanted -->
+    <!-- Drawer component on the side with a fixed width of 150px and background color #E6E6E6 -->
+
+    <div style="margin: 10px; padding:10px;justify-content: center; font-size: 30px; color: black;">
+      <!-- Header section inside the drawer, with a margin, padding, font size, and color for the title -->
+      <section>
+
+        <div
+          class="w-24 h-12 bg-grey-500 hover:bg-blue-950 hover:scale-125 hover:shadow-lg hover:text-gray-50 transition duration-300 text-center rounded-xl">
+          Menu
+        </div>
+
+
+      </section> <!-- Title section -->
+    </div>
+
+    <mat-nav-list>
+      <!-- Navigation list for the menu items -->
+      <a mat-list-item *ngFor="let item of menuItems; index as i" [routerLink]="item.route" class="hover:scale-110">
+        <!-- Iterates over menuItems array, creating a list item for each, linking to the specified route, the array is located in dashboard.component.ts and one can easily add new routes -->
+        <mat-icon matListItemIcon>{{ item.icon }}</mat-icon> <!-- Icon for each menu item -->
+        <span>{{ item.label }}</span> <!-- Label for each menu item -->
+      </a>
+    </mat-nav-list>
+  </mat-drawer>
+
+
+
+
+  <mat-drawer-content>
+    <!-- Main content section, inside drawer-container -->
+
+    <mat-toolbar style="background-color:#1A3567; color: white;" fixedTop>
+      <!-- Toolbar with fixed position on top, styled with background color and text color -->
+
+      <button mat-icon-button aria-label="Toggle drawer" style="color: white;"  (click)="drawer.toggle()">
+        <!-- Button to toggle the drawer open/close -->
+        <mat-icon>menu</mat-icon> <!-- Menu icon inside the button -->
+      </button>
+
+      <span>Manager Dashboard</span> <!-- Text label for the toolbar, indicating the page title -->
+
+      <span class="example-spacer"></span> <!-- Spacer to push logout button to the right -->
+
+        <button matIconButton class="example-icon" [routerLink]="'/manager/dashboard/profile'" style="color: white;"  matTooltip="Profile">
+                <mat-icon>perm_identity</mat-icon>
+            </button>
+
+      <button mat-icon-button class="hover:scale-105" style="color: white;" matTooltip="Logout"  (click)="logout()">
+        <!-- Logout button with a tooltip, calls logoutUser() when clicked -->
+        <mat-icon>logout</mat-icon> <!-- Logout icon -->
+      </button>
+    </mat-toolbar>
+
+    <!-- Main content below the toolbar -->
+    <div class="p-2 m-2"> <!-- Padding for the content and offset to account for toolbar -->
+      <router-outlet></router-outlet> <!-- This will render the routed component based on the current route -->
+    </div>
+  </mat-drawer-content>
+
+
+
+</mat-drawer-container>

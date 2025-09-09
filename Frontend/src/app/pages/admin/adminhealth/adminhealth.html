@@ -1,0 +1,113 @@
+<div class="flex flex-row m-4 p-4 items-center justify-evenly ">
+  <div *ngIf="healthData">
+    <div class="card">
+      <div class="card__border"></div>
+      <div class="card_title__container">
+        <span class="card_title">System Health</span>
+
+      </div>
+      <hr class="line" />
+      <ul class="card__list">
+        <li class="card__list_item">
+          <span class="check">
+            <svg class="check_svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+              <path clip-rule="evenodd"
+                d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z"
+                fill-rule="evenodd"></path>
+            </svg>
+          </span>
+          <span class="list_text">App: {{ healthData.app.name }} v{{ healthData.app.version }}</span>
+        </li>
+        <li class="card__list_item">
+          <span class="check">
+            <svg class="check_svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+              <path clip-rule="evenodd"
+                d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z"
+                fill-rule="evenodd"></path>
+            </svg>
+          </span>
+          <span class="list_text">Status: {{ healthData.app.status }}</span>
+        </li>
+        <li class="card__list_item">
+          <span class="check">
+            <svg class="check_svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+              <path clip-rule="evenodd"
+                d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z"
+                fill-rule="evenodd"></path>
+            </svg>
+          </span>
+          <span class="list_text">Uptime : {{ healthData.app.uptime }}</span>
+        </li>
+        <li class="card__list_item">
+          <span class="check">
+            <svg class="check_svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+              <path clip-rule="evenodd"
+                d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z"
+                fill-rule="evenodd"></path>
+            </svg>
+          </span>
+          <span class="list_text">Cpu Count : {{ healthData.app.cpuCount }}</span>
+        </li>
+       
+      </ul>
+  
+    </div>
+  </div>
+  <div *ngIf="healthData">
+   
+    <div class="card">
+      <div class="card__border"></div>
+      <div class="card_title__container">
+        <span class="card_title">Memory</span>
+
+      </div>
+      <hr class="line" />
+      <ul class="card__list">
+        <li class="card__list_item">
+          <span class="check">
+            <svg class="check_svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+              <path clip-rule="evenodd"
+                d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z"
+                fill-rule="evenodd"></path>
+            </svg>
+          </span>
+          <span class="list_text">RSS: {{ healthData.memory.rss }}</span>
+        </li>
+        <li class="card__list_item">
+          <span class="check">
+            <svg class="check_svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+              <path clip-rule="evenodd"
+                d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z"
+                fill-rule="evenodd"></path>
+            </svg>
+          </span>
+          <span class="list_text">Heap External: {{ healthData.memory.external }}</span>
+        </li>
+        <li class="card__list_item">
+          <span class="check">
+            <svg class="check_svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+              <path clip-rule="evenodd"
+                d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z"
+                fill-rule="evenodd"></path>
+            </svg>
+          </span>
+          <span class="list_text">Heap Total :{{ healthData.memory.heapTotal }}</span>
+        </li>
+        <li class="card__list_item">
+          <span class="check">
+            <svg class="check_svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+              <path clip-rule="evenodd"
+                d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z"
+                fill-rule="evenodd"></path>
+            </svg>
+          </span>
+          <span class="list_text">Heap Used :{{ healthData.memory.heapUsed }}</span>
+        </li>
+
+      </ul>
+
+    </div>
+  </div>
+
+
+</div>

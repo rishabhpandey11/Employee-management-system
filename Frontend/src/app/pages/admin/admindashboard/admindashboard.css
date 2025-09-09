@@ -1,0 +1,10 @@
+/* setting up the height of sidenavbar in dashboard layout */
+.mat-drawer-container {
+    height: 100%;
+  }
+  
+/* to provide gap between two buttons in navbar in dashboard  */
+  .example-spacer {
+    flex: 1 1 auto;
+  }
+  

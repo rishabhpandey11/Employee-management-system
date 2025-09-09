@@ -1,0 +1,57 @@
+<div>
+    <div>
+        <mat-toolbar>
+            <button matIconButton class="example-icon" aria-label="Example icon-button with menu icon">
+                <mat-icon>menu</mat-icon>
+            </button>
+            <span>EMS</span>
+            <span class="example-spacer"></span>
+
+             <button matIconButton class="example-icon" [routerLink]="'/register'"  matTooltip="Register User">
+                <mat-icon>account_circle</mat-icon>
+            </button>
+            <button matIconButton class="example-icon" [routerLink]="'/login'" matTooltip="Login">
+                <mat-icon>login</mat-icon>
+            </button>
+
+
+           
+        </mat-toolbar>
+
+    </div>
+    <div
+        class="h-screen flex flex-row md:flex-row justify-evenly  items-center  object-cover bg-[url(assets/images/ems-image.jpg)] bg-neutral-500 bg-blend-multiply ">
+
+        <!-- Left Section -->
+        <div class="space-y-6 text-center md:text-left">
+            <h1 class="text-3xl md:text-7xl text-gray-100 font-bold font-serif">Simplify Work</h1>
+            <h1 class="text-3xl md:text-7xl text-gray-100 font-bold font-serif text-yellow-500">Empower Teams</h1>
+
+            <p class="text-xl md:text-2xl text-gray-100 font-serif"> Teamwork, Streamlined. </p>
+
+
+            <button
+                class="px-6 py-2 bg-gray-900 font-serif text-white text-sm md:text-lg rounded-lg hover:bg-yellow-500 transition duration-300 shadow-lg ring-2 ring-neutral-200 hover:scale-105"
+                [routerLink]="'/register'">
+               Get Started
+            </button>
+        </div>
+
+        <div>
+
+        </div>
+
+
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+</div>

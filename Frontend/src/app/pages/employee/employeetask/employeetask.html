@@ -1,0 +1,20 @@
+<div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+  <mat-card *ngFor="let task of tasks" class="space-y-4 p-4">
+    <mat-card-title class=" p-4">{{ task.title }}</mat-card-title>
+    <mat-card-content class="space-y-4 " >
+      <p>{{ task.description }}</p>
+      <p>Status: {{ task.status }}</p>
+    </mat-card-content>
+    <mat-card-actions class="flex gap-2 items-center w-60">
+      <mat-select 
+        [value]="task.status"
+        (selectionChange)="updateStatus(task._id, $event.value)"
+        appearance="fill"
+      >
+        
+        <mat-option value="in progress">In Progress</mat-option>
+        <mat-option value="completed">Completed</mat-option>
+      </mat-select>
+    </mat-card-actions>
+  </mat-card>
+</div>

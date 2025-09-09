@@ -1,0 +1,15 @@
+
+mat-form-field{
+    padding: 8px ;
+    margin: 8px ;
+}
+
+mat-card {
+
+    max-width: 500px;
+    margin:  auto;
+    padding: 20px;
+    height: 450px;    
+    overflow-y: auto;
+    
+}

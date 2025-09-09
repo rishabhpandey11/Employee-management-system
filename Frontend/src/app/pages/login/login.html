@@ -1,0 +1,54 @@
+<div
+    class="h-screen  flex flex-row md:flex-row justify-center  items-center  object-cover bg-[url(assets/images/loginpage.png)] bg-neutral-400 bg-blend-multiply ">
+    <mat-card class="w-full ">
+        <mat-card-header class="flex justify-center">
+            <h1 class="text-4xl md:text-5xl text-gray-900 font-bold font-serif text-indigo-800">
+                <mat-icon>person_outline</mat-icon>
+                Login
+            </h1>
+        </mat-card-header>
+
+        <div class="h-30"></div>
+        <mat-card-content>
+            <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+                <p>
+                    <mat-form-field class="w-full">
+                        <input matInput placeholder="Email" type="text" formControlName="email" required
+                            (input)="clearErrorMessage()">
+                    </mat-form-field>
+                </p>
+                <!-- email error message -->
+                <div *ngIf=" f['email'].invalid && f['email'].touched">
+                    <span *ngIf="f['email'].errors?.['required']" class="text-red-500">
+                        email is required
+                    </span>
+                </div>
+                <div class="h-5"></div>
+                <p>
+                    <mat-form-field class="w-full">
+                        <input matInput placeholder="Password" type="password" formControlName="password" required
+                            (input)="clearErrorMessage()">
+                    </mat-form-field>
+                </p>
+                <!-- Password error message -->
+                <div *ngIf="f['password'].invalid && f['password'].touched">
+                    <span *ngIf="f['password'].errors?.['required']" class="text-red-500">
+                        Password is required
+                    </span>
+                </div>
+                <div class="h-10"></div>
+
+                <div class="flex flex-row justify-between">
+                    <button mat-fab extended type="submit" button>Submit</button>
+                    <button mat-fab extended [routerLink]="'/register'" button>Register User</button>
+                </div>
+
+
+                <div *ngIf="errorMessage" class="text-red-500 mt-2 text-center">
+                    Please enter all details.
+                </div>
+
+            </form>
+        </mat-card-content>
+    </mat-card>
+</div>
